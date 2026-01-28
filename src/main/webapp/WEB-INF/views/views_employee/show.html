@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Страница абонента</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 60%;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .info {
+            margin: 10px 0;
+        }
+        .info p {
+            margin: 5px 0;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .actions a {
+            text-decoration: none;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .actions a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Информация об абоненте</h1>
+    <div class="info">
+        <p><strong>Имя:</strong> <span th:text="${person.getFullName()}">Имя</span></p>
+        <p><strong>Год рождения:</strong> <span th:text="${person.getDate()}">Год рождения</span></p>
+        <p><strong>Роль:</strong> <span th:text="${person.getRole()}">Роль</span></p>
+    </div>
+    <div class = "container" th:if = "${!books.isEmpty()}">
+       <hr/>
+        <b>Материалы</b>
+        <br/>
+        <table th:each="book : ${books}">
+        <tr th:text = "${book.getTitle()}">Материалы</tr>
+        </table>
+        <hr/>
+    </div>
+    <div class = "container" th:if = "${books.isEmpty()}">
+        <p>Человек пока не взял ни одного материала</p>
+        <hr/>
+    </div>
+    <div class="actions">
+        <a th:href="@{/people/{id}/edit(id=${person.getId()})}">Редактировать</a>
+    </div>
+    <form th:method="delete" th:action="@{/people/{id}(id=${person.getId()})}">
+        <input type="submit" value="Удалить"/>
+    </form>
+</div>
+</body>
+</html>

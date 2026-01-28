@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebContextManager">
+    <option name="state">
+      <map>
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_abonent/new.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_abonent" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_add_or_edit_employee/edit_employee.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_add_or_edit_employee" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_add_or_edit_materials/edit_material.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_add_or_edit_materials" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_books/showbook.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_books" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common/books.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common/employee.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common/materials.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common/people.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_common" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_employee/new.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_employee" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_materials/new_material.html" value="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/views/views_materials" />
+      </map>
+    </option>
+  </component>
+</project>

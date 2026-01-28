@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Список абонентов</title>
+
+    <style>
+        :root{
+            --accent:#007bff;
+            --card-bg:#ffffff;
+            --shadow:0 2px 6px rgba(0,0,0,.08);
+            --radius:6px;
+        }
+
+        body{
+            font-family:"Segoe UI", Arial, sans-serif;
+            background:#f5f7fa;
+            margin:0;
+            padding:40px 12px;
+            display:flex;
+            justify-content:center;
+        }
+
+        /* ---------- Карточка ---------- */
+        .card{
+            background:var(--card-bg);
+            box-shadow:var(--shadow);
+            border-radius:var(--radius);
+            max-width:560px;
+            width:100%;
+            padding:32px 28px;
+        }
+
+        /* ---------- Заголовок ---------- */
+        .card__title{
+            margin:0 0 24px;
+            text-align:center;
+            font-size:32px;
+            font-weight:600;
+            color:var(--accent);
+        }
+
+        /* ---------- Список ссылок ---------- */
+        .link-list{
+            list-style:none;
+            padding:0;
+            margin:0 0 32px;
+        }
+        .link-list li{
+            margin:10px 0;
+        }
+        .link-list a{
+            color:#333;
+            font-size:17px;
+            text-decoration:none;
+            transition:color .25s, text-decoration-color .25s;
+        }
+        .link-list a:hover{
+            color:var(--accent);
+            text-decoration:underline;
+            text-decoration-color:var(--accent);
+        }
+
+        /* ---------- Разделитель перед последним пунктом ---------- */
+        .link-list .last-link{
+            margin-top:24px;
+            padding-top:20px;
+            border-top:2px solid #e3e6ea;
+        }
+
+        /* ---------- Кнопка ---------- */
+        .btn{
+            display:block;
+            width:100%;
+            padding:12px 0;
+            background:var(--accent);
+            color:#fff;
+            font-size:16px;
+            text-align:center;
+            border:none;
+            border-radius:var(--radius);
+            cursor:pointer;
+            transition:background .2s;
+        }
+        .btn:hover{
+            background:#0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 class="card__title">Список абонентов</h2>
+
+    <ul class="link-list">
+        <li th:each="person : ${abonents}">
+            <a th:href="@{/people/{id}(id=${person.getId()})}"
+               th:text="${person.getFullName() + ', ' + person.getRole()}">Абонент</a>
+        </li>
+
+        <li class="last-link">
+            <a class="btn" href="/people/new">Добавить абонента</a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>

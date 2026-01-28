@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о документе</title>
+
+    <style>
+        :root{
+            --accent:#007bff;
+            --card-bg:#ffffff;
+            --shadow:0 2px 6px rgba(0,0,0,.08);
+            --radius:6px;
+            --danger:#dc3545;
+        }
+
+        /* ---------- Базовая раскладка ---------- */
+        body{
+            font-family:"Segoe UI", Arial, sans-serif;
+            background:#f5f7fa;
+            margin:0;
+            padding:40px 12px;
+            display:flex;
+            justify-content:center;
+        }
+
+        .card{
+            background:var(--card-bg);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            max-width:580px;
+            width:100%;
+            padding:32px 28px 36px;
+        }
+
+        .card__title{
+            margin:0 0 28px;
+            text-align:center;
+            font-size:32px;
+            font-weight:600;
+            color:var(--accent);
+        }
+
+        /* ---------- Блок с атрибутами документа ---------- */
+        .info{
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+            margin-bottom:28px;
+            font-size:16px;
+        }
+        .info-row{
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+        }
+        .info-row strong{
+            color:#333;
+        }
+        .info-row span{
+            color:#555;
+        }
+
+        /* ---------- Кнопки ---------- */
+        .btn{
+            display:inline-block;
+            padding:10px 22px;
+            font-size:15px;
+            background:var(--accent);
+            color:#fff;
+            border:none;
+            border-radius:var(--radius);
+            cursor:pointer;
+            text-align:center;
+            transition:background .25s;
+        }
+        .btn:hover{ background:#0056b3; }
+
+        .btn-outline{
+            background:#fff;
+            color:var(--accent);
+            border:2px solid var(--accent);
+        }
+        .btn-outline:hover{
+            background:var(--accent);
+            color:#fff;
+        }
+
+        .btn-danger{
+            background:var(--danger);
+        }
+        .btn-danger:hover{
+            background:#bb2d3b;
+        }
+
+        /* ---------- Формы действий ---------- */
+        .action-block{
+            margin-top:24px;
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+        .action-block form,
+        .action-block > a{
+            align-self:center;
+        }
+
+        /* ---------- Селект + подписи ---------- */
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-size:15px;
+        }
+        select{
+            width:100%;
+            max-width:300px;
+            padding:8px 10px;
+            font-size:15px;
+            border:1px solid #ced4da;
+            border-radius:var(--radius);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 class="card__title">Информация о документе</h2>
+
+    <!-- Сводная информация -->
+    <div class="info">
+        <div class="info-row">
+            <strong>Наименование:</strong>
+            <span th:text="${works.title}">Наименование</span>
+        </div>
+        <div class="info-row">
+            <strong>Тип:</strong>
+            <span th:text="${categoryMap[works.category_id]}">Тип</span>
+        </div>
+        <div class="info-row">
+            <strong>Носитель:</strong>
+            <span th:text="${typesMap[works.types_id]}">Носитель</span>
+        </div>
+        <div class="info-row">
+            <strong>Устройство:</strong>
+            <span th:text="${deviceMap[works.device_id]}">Устройство</span>
+        </div>
+        <div class="info-row">
+            <strong>Год:</strong>
+            <span th:text="${works.year}">Год</span>
+        </div>
+    </div>
+
+    <!-- Если документ занят -->
+    <div th:if="${owner}" class="action-block">
+        <p><strong>Документ сейчас у:</strong>
+            <span th:text="${owner.fullName}">Ф. И. О.</span></p>
+
+        <form th:method="patch"
+              th:action="@{/materials/{id}/release(id=${works.id})}">
+            <button class="btn-outline" type="submit">Освободить документ</button>
+        </form>
+    </div>
+
+    <!-- Если документ свободен -->
+    <div th:if="${people}" class="action-block">
+        <p><strong>Документ свободен.</strong> Кому назначить его?</p>
+
+        <form th:method="patch"
+              th:action="@{/materials/{id}/assign(id=${works.id})}"
+              th:object="${person}">
+            <label for="person">Выберите служащего</label>
+            <select id="person" th:field="*{id}">
+                <option th:each="p : ${people}"
+                        th:value="${p.id}"
+                        th:text="${p.fullName}">Имя</option>
+            </select>
+            <button class="btn" type="submit" style="margin-top:14px;">Назначить документ</button>
+        </form>
+    </div>
+
+    <!-- Блок редактирования / удаления -->
+    <div class="action-block" style="margin-top:32px;">
+        <a class="btn-outline"
+           th:href="@{/materials/{id}/edit(id=${works.id})}">Редактировать</a>
+
+        <form th:method="delete"
+              th:action="@{/materials/{id}(id=${works.id})}">
+            <button class="btn-danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
